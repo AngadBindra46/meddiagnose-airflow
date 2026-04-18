@@ -1,5 +1,7 @@
 x-airflow-common: &airflow-common
-  image: apache/airflow:2.10.4-python3.12
+  build:
+    context: .
+    dockerfile: Dockerfile
   environment: &airflow-env
     AIRFLOW__CORE__EXECUTOR: LocalExecutor
     AIRFLOW__CORE__PARALLELISM: 16
@@ -21,8 +23,6 @@ x-airflow-common: &airflow-common
     - ./dags:/opt/airflow/dags
     - ./plugins:/opt/airflow/plugins
     - ./logs:/opt/airflow/logs
-    - ../ml:/opt/airflow/ml
-    - ../uploads:/opt/airflow/uploads
   depends_on:
     airflow-postgres:
       condition: service_healthy
